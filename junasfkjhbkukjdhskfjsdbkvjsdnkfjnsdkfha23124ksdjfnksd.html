@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>정시 분석기</title>
+  <link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">2027 정시 · 실채점</p>
+      <h1>정시 분석기</h1>
+      <p class="sub">노란 칸에 성적표 점수를 넣으면 대학별 합불 예측이 바로 계산됩니다.</p>
+    </div>
+    <button id="calc-btn" class="primary" type="button">다시 계산</button>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel-head">
+        <h2>수능 점수 입력</h2>
+        <p>국어·수학·탐구는 표준점수, 영어·한국사·제2외국어는 등급입니다.</p>
+      </div>
+      <div id="score-form" class="score-groups"></div>
+      <p class="hint">비워 둔 과목은 미응시로 처리됩니다. 내신은 엑셀 기본값(비교내신)을 사용합니다.</p>
+    </section>
+
+    <section class="panel" id="result-panel" hidden>
+      <div class="panel-head row">
+        <div>
+          <h2>분석 결과</h2>
+          <p id="status-line">계산 중...</p>
+        </div>
+        <div class="tabs" id="track-tabs">
+          <button type="button" data-track="전체">전체</button>
+          <button type="button" data-track="이과">이과</button>
+          <button type="button" data-track="문과" class="active">문과</button>
+        </div>
+      </div>
+
+      <div class="summary" id="summary"></div>
+
+      <div class="filters">
+        <input id="q" type="search" placeholder="대학·학과 검색">
+        <select id="kind-filter"><option value="">대학구분 전체</option></select>
+        <select id="verdict-filter">
+          <option value="">합격가능성 전체</option>
+          <option value="적정점수 이상">적정점수 이상</option>
+          <option value="예상점수 이상">예상점수 이상 (적정 포함)</option>
+          <option value="소신점수 이상" selected>소신점수 이상 (적정·예상 포함)</option>
+          <option value="소신점수 미만">소신점수 미만</option>
+          <option value="blocked">결격·제외</option>
+        </select>
+      </div>
+
+      <div class="table-wrap" id="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>대학</th>
+              <th>학과</th>
+              <th>가능성</th>
+              <th>내 점수</th>
+              <th>누백</th>
+              <th>적정</th>
+              <th>예상</th>
+              <th>소신</th>
+              <th>군</th>
+            </tr>
+          </thead>
+          <tbody id="result-body"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="count-line"></p>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="engine.js?v=9"></script>
+  <script src="app.js?v=12"></script
+</body>
+</html>
